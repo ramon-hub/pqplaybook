@@ -31,12 +31,12 @@ jobs:
         run: python scripts/update_crypto_incidents.py
       - name: Commit if anything changed
         run: |
-          if git diff --quiet -- data/crypto-incidents.json; then
+          git add data/crypto-incidents.json
+          if git diff --cached --quiet; then
             echo "No new items."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/crypto-incidents.json
             git commit -m "Update crypto incident map"
             git pull --rebase --autostash
             git push
