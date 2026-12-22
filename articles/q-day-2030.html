@@ -81,6 +81,12 @@ td:first-child{font-weight:600;white-space:nowrap}
 .latest .m{grid-column:1/-1;color:var(--muted);font-size:.82rem}
 .latest .muted{color:var(--muted);display:block}
 .note{color:var(--muted);font-size:.85rem}
+.vendors{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+@media (max-width:640px){.vendors{grid-template-columns:1fr}}
+.vendor{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.vendor p{margin:0;font-size:.95rem}
+.vendor .hook{padding-top:10px;border-top:1px solid var(--line);color:var(--text)}
+.vendor .src-link{margin-top:auto;font-size:.88rem;text-decoration:none}
 .refs{font-size:.88rem}
 .refs li{color:var(--muted)}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
@@ -94,7 +100,7 @@ footer .in{max-width:720px;margin:0 auto;padding:32px 24px 48px;display:flex;fle
   <p class="mono kicker">Play 0 · Context</p>
   <h1>Q&#8209;Day, harvest-now-decrypt-later, and why 2030 is your real deadline</h1>
   <p class="dek">Every headline says 2035. For most organisations, the date that drives budgets, audits and procurement is five years earlier.</p>
-  <div class="byline mono"><span>December 2026</span><span>11 min read</span></div>
+  <div class="byline mono"><span>December 2026</span><span>14 min read</span></div>
 
   <div class="tldr">
     <p class="mono kicker">In short</p>
@@ -182,6 +188,48 @@ footer .in{max-width:720px;margin:0 auto;padding:32px 24px 48px;display:flex;fle
   <h3>Latest from the news</h3>
   <ul class="latest" id="latest"><li class="muted">Loading the latest incidents…</li></ul>
   <p class="note">Updated automatically every four hours from BleepingComputer, The Record, SecurityWeek, The Hacker News and Security.nl. Only headlines and links are stored. Matching is automatic, so check the article before you cite an incident.</p>
+
+  <h2>Vendors and PQR</h2>
+  <p>You won't migrate alone. Much of the internet's plumbing already speaks post-quantum key exchange, often by default. That helps, but only if your own systems are on versions that use it. Here is what the big vendors have done, and how each step connects to the compliance dates above.</p>
+  <div class="vendors">
+    <div class="vendor">
+      <p class="mono kicker">Google · Chrome &amp; Cloud</p>
+      <p>Chrome uses hybrid X25519 + ML-KEM-768 key exchange by default for TLS 1.3 and QUIC, after replacing its earlier Kyber draft in Chrome 131. Google Cloud load balancers can offer the same hybrid key exchange to clients.</p>
+      <p class="hook"><b>Compliance hook:</b> uses ML-KEM from FIPS 203 in the hybrid form NIST IR 8547 accepts, and protects browser traffic against harvest-now-decrypt-later today, well ahead of the EU's 2030 milestone for high-risk use cases.</p>
+      <a class="src-link" href="https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html">Source: Google Security Blog →</a>
+    </div>
+    <div class="vendor">
+      <p class="mono kicker">Apple · iOS, macOS 26</p>
+      <p>iOS 26 and macOS 26 turn on quantum-secure TLS by default in URLSession and the Network framework, add it to the built-in IKEv2 VPN and to SSH on the Mac, and use hybrid ML-KEM between iPhone and Apple Watch. iMessage has used the PQ3 protocol since 2024.</p>
+      <p class="hook"><b>Compliance hook:</b> apps on these APIs get post-quantum key exchange through an OS update, the "quantum-safe updates by default" the EU roadmap asks for by 2030. Hybrid means it is never weaker than today's crypto.</p>
+      <a class="src-link" href="https://support.apple.com/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web">Source: Apple Platform Security →</a>
+    </div>
+    <div class="vendor">
+      <p class="mono kicker">Microsoft · Windows &amp; .NET</p>
+      <p>ML-KEM and ML-DSA are generally available in Windows Server 2025, Windows 11 (24H2 and 25H2) and .NET 10, through the CNG cryptography APIs and the SymCrypt library. Microsoft's Quantum Safe Program targets early adoption by 2029 and a complete transition by 2033.</p>
+      <p class="hook"><b>Compliance hook:</b> SymCrypt is the FIPS 140-validated core of Windows crypto, so PQC lands in the same module auditors already rely on. The 2033 target is two years ahead of the 2035 disallowance.</p>
+      <a class="src-link" href="https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-apis-now-generally-available-on-microsoft-platforms/4469093">Source: Microsoft Security blog →</a>
+    </div>
+    <div class="vendor">
+      <p class="mono kicker">AWS · KMS, ACM, Secrets Manager, S3</p>
+      <p>Hybrid ML-KEM TLS started on KMS, ACM and Secrets Manager in April 2025 and is now on by default across key AWS endpoints, including S3. KMS and AWS Private CA support ML-DSA keys and post-quantum certificates.</p>
+      <p class="hook"><b>Compliance hook:</b> KMS supports post-quantum TLS on its FIPS 140-3 validated endpoints, and every call logs the key exchange in CloudTrail. That gives you audit evidence per connection, exactly what a deprecated-algorithm risk review asks for.</p>
+      <a class="src-link" href="https://aws.amazon.com/security/post-quantum-cryptography/">Source: AWS Post-Quantum Cryptography →</a>
+    </div>
+    <div class="vendor">
+      <p class="mono kicker">OpenSSH</p>
+      <p>OpenSSH has offered post-quantum key exchange by default since 9.0 (2022). Version 10.0 (April 2025) made hybrid mlkem768x25519-sha256 the default, and 10.1 warns users when a connection falls back to a non-post-quantum key exchange.</p>
+      <p class="hook"><b>Compliance hook:</b> those warnings are free discovery. Every server that triggers one belongs in your inventory as a harvest-now-decrypt-later risk, the first step in both the NCSC 2028 and the EU 2026 milestones.</p>
+      <a class="src-link" href="https://www.openssh.com/pq.html">Source: OpenSSH Post-Quantum Cryptography →</a>
+    </div>
+    <div class="vendor">
+      <p class="mono kicker">Red Hat · RHEL 10</p>
+      <p>RHEL 10 ships post-quantum key exchange in OpenSSL, GnuTLS and NSS. RHEL 10.1 made it the TLS default and added post-quantum signatures for RPM packages, and RHEL 10.2 enables post-quantum SSH key exchange by default, also in FIPS mode.</p>
+      <p class="hook"><b>Compliance hook:</b> Red Hat offers ML-KEM combined with NIST curves (P-256, P-384) as FIPS-compatible SSH options, so regulated estates don't have to choose between post-quantum and FIPS mode.</p>
+      <a class="src-link" href="https://www.redhat.com/en/blog/advancing-post-quantum-capabilities-ssh-red-hat-enterprise-linux">Source: Red Hat blog →</a>
+    </div>
+  </div>
+  <div class="callout"><b>What this means for you.</b> Vendor support only protects you once your clients, servers, libraries and appliances run the versions that use it. Add "PQC-capable version?" to your inventory for every product, and ask the vendors you depend on for their roadmap.</div>
 
   <h2>Work out your own deadline</h2>
   <p>Public deadlines tell you when the rules change. Your <i>real</i> deadline depends on your data and your organisation. Michele Mosca's well-known rule of thumb puts it in one line:</p>
