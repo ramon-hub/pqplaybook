@@ -56,6 +56,31 @@ td:first-child{font-weight:600;white-space:nowrap}
 .case h3{margin:6px 0 8px}
 .case p{margin:0 0 10px}
 .case .lesson{margin:0;padding-top:10px;border-top:1px solid var(--line);color:var(--text)}
+.mapbox{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 12px;margin:20px 0 8px}
+.maphead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;color:var(--muted);font-size:.85rem}
+.legend{display:flex;gap:16px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.dot.hist{background:var(--amber)}
+.dot.live{background:var(--mint)}
+.map{width:100%;aspect-ratio:1.9/1}
+.map svg{width:100%;height:100%;display:block}
+.tip{position:absolute;z-index:5;max-width:300px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.85rem;line-height:1.45;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.tip b{display:block;margin-bottom:6px}
+.tip a{display:block;margin:5px 0;color:var(--text);text-decoration:none}
+.tip a:hover{color:var(--mint)}
+.tip .mono{color:var(--muted);font-size:.66rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-size:.78rem;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.chip b{color:var(--text)}
+.latest{list-style:none;padding:0;margin:10px 0}
+.latest li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line);margin:0}
+.latest li:first-child{border-top:0}
+.latest .t{grid-column:1/-1}
+.latest .t a{color:var(--text);text-decoration:none;font-weight:600}
+.latest .t a:hover{color:var(--mint)}
+.latest .m{grid-column:1/-1;color:var(--muted);font-size:.82rem}
+.latest .muted{color:var(--muted);display:block}
+.note{color:var(--muted);font-size:.85rem}
 .refs{font-size:.88rem}
 .refs li{color:var(--muted)}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
@@ -140,6 +165,24 @@ footer .in{max-width:720px;margin:0 auto;padding:32px 24px 48px;display:flex;fle
     </div>
   </div>
 
+  <h2>A global problem, updated every four hours</h2>
+  <p>These five cases are not isolated. Stolen keys, abused certificates and broken cryptography show up in the news every week, all over the world. The map below shows the five cases above, plus every crypto-related incident reported by five security news sites in the last 180 days.</p>
+  <div class="mapbox">
+    <div class="maphead">
+      <div class="legend">
+        <span><i class="dot hist"></i>Cases in this article</span>
+        <span><i class="dot live"></i>In the news</span>
+      </div>
+      <span class="mono" id="mapstat">Loading…</span>
+    </div>
+    <div id="cmap" class="map" role="img" aria-label="World map of cryptography-related security incidents"></div>
+    <div id="maptip" class="tip" hidden></div>
+    <div class="chips" id="mapchips"></div>
+  </div>
+  <h3>Latest from the news</h3>
+  <ul class="latest" id="latest"><li class="muted">Loading the latest incidents…</li></ul>
+  <p class="note">Updated automatically every four hours from BleepingComputer, The Record, SecurityWeek, The Hacker News and Security.nl. Only headlines and links are stored. Matching is automatic, so check the article before you cite an incident.</p>
+
   <h2>Work out your own deadline</h2>
   <p>Public deadlines tell you when the rules change. Your <i>real</i> deadline depends on your data and your organisation. Michele Mosca's well-known rule of thumb puts it in one line:</p>
   <div class="formula"><b>x</b> + <b>y</b> &gt; <b>z</b> → you have a problem</div>
@@ -202,5 +245,72 @@ footer .in{max-width:720px;margin:0 auto;padding:32px 24px 48px;display:flex;fle
 </article>
 
 <footer><div class="in"><span>© 2026 The Post-Quantum Playbook</span><span>Views are the authors' own. <a href="../">Home</a></span></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script>
+(async function () {
+  const css = getComputedStyle(document.documentElement), v = n => css.getPropertyValue(n).trim();
+  const stat = document.getElementById("mapstat"), tip = document.getElementById("maptip"), box = document.querySelector(".mapbox");
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const safe = u => /^https:\/\//.test(u) ? u : "#";
+  const day = s => new Date(s).toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"});
+  // Countries whose shape centroid lands in the wrong place (overseas territories, Alaska).
+  const fix = {"840": [-98, 39], "250": [2.4, 46.6], "124": [-100, 56], "643": [90, 61], "578": [9, 61], "528": [5.3, 52.2], "036": [134, -25], "554": [172, -41]};
+  let data, world;
+  try {
+    [data, world] = await Promise.all([
+      fetch("../data/crypto-incidents.json", {cache: "no-store"}).then(r => r.json()),
+      fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(r => r.json())
+    ]);
+  } catch (e) { stat.textContent = "Could not load the map data"; return; }
+
+  const items = data.items || [], live = items.filter(i => !i.history);
+  const recent = live.filter(i => Date.now() - new Date(i.date) < 30 * 864e5).length;
+  stat.textContent = live.length + " in the news · " + recent + " in the last 30 days · updated " + day(data.updated);
+
+  const countries = topojson.feature(world, world.objects.countries).features;
+  const byId = new Map(countries.map(f => [String(f.id).padStart(3, "0"), f]));
+  const groups = d3.groups(items.filter(i => i.country && byId.has(i.country)), i => i.country);
+
+  const el = document.getElementById("cmap"), W = el.clientWidth || 680, H = Math.round(W / 1.9);
+  const proj = d3.geoEqualEarth().fitExtent([[4, 4], [W - 4, H - 4]], {type: "Sphere"});
+  const path = d3.geoPath(proj);
+  const svg = d3.select(el).append("svg").attr("viewBox", "0 0 " + W + " " + H);
+  const hit = new Set(groups.map(g => g[0]));
+  svg.append("path").attr("d", path({type: "Sphere"})).attr("fill", v("--bg2"));
+  svg.append("g").selectAll("path").data(countries).join("path").attr("d", path)
+    .attr("fill", d => hit.has(String(d.id).padStart(3, "0")) ? v("--line") : v("--bg"))
+    .attr("stroke", v("--line")).attr("stroke-width", .5);
+
+  const max = d3.max(groups, g => g[1].length) || 1, r = d3.scaleSqrt().domain([1, max]).range([5, 18]);
+  const show = (ev, g) => {
+    const f = byId.get(g[0]), list = g[1].slice().sort((a, b) => (b.date > a.date) - (b.date < a.date));
+    tip.innerHTML = "<b>" + esc(f.properties.name) + " · " + list.length + "</b>" + list.slice(0, 6).map(i =>
+      '<a href="' + safe(i.url) + '" target="_blank" rel="noopener"><span class="mono">' + esc(i.type) + " · " + day(i.date) + "</span><br>" + esc(i.title) + "</a>").join("") +
+      (list.length > 6 ? '<span class="mono">+ ' + (list.length - 6) + " more</span>" : "");
+    tip.hidden = false;
+    const b = box.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top;
+    tip.style.left = Math.min(x + 12, b.width - 312) + "px"; tip.style.top = (y + 12) + "px";
+  };
+  const dots = svg.append("g").selectAll("g").data(groups).join("g")
+    .attr("transform", g => "translate(" + proj(fix[g[0]] || d3.geoCentroid(byId.get(g[0]))) + ")")
+    .style("cursor", "pointer").on("mouseenter click", show);
+  dots.append("circle").attr("r", g => r(g[1].length))
+    .attr("fill", g => g[1].some(i => !i.history) ? v("--mint") : v("--amber")).attr("fill-opacity", .85)
+    .attr("stroke", g => g[1].some(i => i.history) ? v("--amber") : "none").attr("stroke-width", 2.5);
+  dots.filter(g => g[1].length > 1).append("text").text(g => g[1].length).attr("text-anchor", "middle").attr("dy", "0.35em")
+    .attr("font-size", 10).attr("font-weight", 700).attr("fill", v("--mint-ink")).style("pointer-events", "none");
+  document.addEventListener("click", e => { if (!e.target.closest(".mapbox")) tip.hidden = true; });
+
+  const types = d3.rollups(live, a => a.length, i => i.type).sort((a, b) => b[1] - a[1]);
+  document.getElementById("mapchips").innerHTML = types.map(t => '<span class="chip"><b>' + t[1] + "</b> " + esc(t[0]) + "</span>").join("") +
+    (live.filter(i => !i.country).length ? '<span class="chip"><b>' + live.filter(i => !i.country).length + "</b> without a country</span>" : "");
+  const name = c => byId.has(c) ? byId.get(c).properties.name : "";
+  document.getElementById("latest").innerHTML = live.slice(0, 8).map(i =>
+    '<li><span class="t"><a href="' + safe(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a></span><span class="m">' +
+    esc(i.type) + " · " + day(i.date) + " · " + esc(i.source || "") + (name(i.country) ? " · " + esc(name(i.country)) : "") + "</span></li>").join("") ||
+    '<li class="muted">No new incidents yet. The feed checks the news every four hours.</li>';
+})();
+</script>
 </body>
 </html>
