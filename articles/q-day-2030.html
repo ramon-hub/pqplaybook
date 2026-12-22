@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q-Day, harvest-now-decrypt-later, and why 2030 is your real deadline · The Post-Quantum Playbook</title>
+<meta name="description" content="The NIST, EU, UK and Dutch post-quantum timelines side by side, what deprecated and disallowed really mean, and how to work out your own deadline.">
+<meta property="og:title" content="Why 2030 is your real post-quantum deadline">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#0a0f1d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1d'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='%237cf2c8'%3EPQ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f1d;--bg2:#0f1629;--card:#121a31;--line:#223055;--text:#e8ecf6;--muted:#9aa6c4;--mint:#7cf2c8;--mint-ink:#062a1f;--blue:#8aa0ff;--amber:#ffc76b;--radius:18px}
+@media (prefers-color-scheme: light){:root{--bg:#f7f8fc;--bg2:#eef1f9;--card:#fff;--line:#dbe1ef;--text:#0d1430;--muted:#55607d;--mint:#0f8f6a;--mint-ink:#fff;--blue:#3d55d6;--amber:#9a5b00}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.75 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--mint)}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.15}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1120px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-family:"Space Grotesk",sans-serif;font-weight:700}
+.mark{width:32px;height:32px;border-radius:9px;background:var(--mint);color:var(--mint-ink);display:grid;place-items:center;font-size:.8rem}
+nav a.back{color:var(--muted);text-decoration:none;font-size:.95rem}
+article{max-width:720px;margin:0 auto;padding:64px 24px 40px}
+.kicker{color:var(--mint)}
+article h1{font-size:clamp(2rem,4.6vw,3rem);margin:14px 0 18px}
+.dek{color:var(--muted);font-size:1.2rem;margin:0 0 28px}
+.byline{display:flex;flex-wrap:wrap;gap:16px;color:var(--muted);padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:36px}
+article h2{font-size:1.6rem;margin:48px 0 12px}
+article h3{font-size:1.15rem;margin:28px 0 8px}
+article p,article li{color:color-mix(in srgb,var(--text) 88%,var(--muted))}
+article ul,article ol{padding-left:22px}
+article li{margin:6px 0}
+.tldr{background:linear-gradient(135deg,color-mix(in srgb,var(--mint) 14%,var(--card)),var(--card) 65%);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;margin:0 0 8px}
+.tldr p{margin:6px 0 0}
+table{width:100%;border-collapse:collapse;margin:18px 0 8px;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td:first-child{font-weight:600;white-space:nowrap}
+.scroll{overflow-x:auto}
+.formula{font-family:"JetBrains Mono",monospace;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:1.05rem;text-align:center;margin:18px 0}
+.formula b{color:var(--mint)}
+.callout{border-left:3px solid var(--amber);background:var(--bg2);padding:14px 18px;border-radius:0 12px 12px 0;margin:20px 0}
+.slide{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.slide h3{margin-top:0}
+.slide ol{margin-bottom:0}
+.week{display:grid;gap:12px;margin:16px 0}
+.week div{display:grid;grid-template-columns:36px 1fr;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.week span{font-family:"JetBrains Mono",monospace;color:var(--mint)}
+.cases{display:grid;gap:14px;margin:20px 0}
+.case{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.case h3{margin:6px 0 8px}
+.case p{margin:0 0 10px}
+.case .lesson{margin:0;padding-top:10px;border-top:1px solid var(--line);color:var(--text)}
+.refs{font-size:.88rem}
+.refs li{color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer .in{max-width:720px;margin:0 auto;padding:32px 24px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+</head>
+<body>
+<nav><div class="in"><a class="brand" href="../"><span class="mark">PQ</span>The Post-Quantum Playbook</a><a class="back" href="../#articles">← All articles</a></div></nav>
+
+<article>
+  <p class="mono kicker">Play 0 · Context</p>
+  <h1>Q&#8209;Day, harvest-now-decrypt-later, and why 2030 is your real deadline</h1>
+  <p class="dek">Every headline says 2035. For most organisations, the date that drives budgets, audits and procurement is five years earlier.</p>
+  <div class="byline mono"><span>December 2026</span><span>11 min read</span></div>
+
+  <div class="tldr">
+    <p class="mono kicker">In short</p>
+    <p>NIST deprecates RSA, ECDSA, EdDSA and (EC)DH at <b>every</b> key size after 2030 and disallows them after 2035. The EU expects high-risk use cases to be fully migrated by the end of 2030. Migrations take years, and data stolen today can be decrypted later. So if you start in 2028, you are already late.</p>
+  </div>
+
+  <h2>Q-Day and why it matters before it arrives</h2>
+  <p><b>Q-Day</b> is the day a cryptographically relevant quantum computer (CRQC) can break the public-key cryptography we rely on today: RSA, elliptic-curve signatures and Diffie-Hellman key exchange. Nobody knows the exact date, and this article does not try to guess it.</p>
+  <p>What we do know is that the threat starts <i>before</i> Q-Day. An attacker can record encrypted traffic or copy encrypted data now and simply store it. Once a CRQC exists, that archive can be decrypted. This is <b>harvest now, decrypt later</b>. Anything that must stay confidential for years, such as health records, financial data, intellectual property, state secrets and long-lived credentials, is exposed today.</p>
+  <p>This is not hypothetical. CISA, NSA and NIST have jointly warned that adversaries may already be collecting encrypted data of long-term value. And the Salt Typhoon campaign, which compromised at least nine US telecom providers, shows that the interception infrastructure to do it at scale exists today.</p>
+  <p>Signatures are a different story. They can't be "harvested", but anything that must stay trustworthy for a long time (firmware, code signing, root certificates, legal documents) needs a quantum-safe signature in place before Q-Day.</p>
+
+  <h2>The timelines, side by side</h2>
+  <p>Four documents set the pace for organisations in Europe. They use different words but tell the same story.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Source</th><th>By 2026–2028</th><th>By 2030–2031</th><th>By 2035</th></tr></thead>
+    <tbody>
+      <tr><td>NIST IR 8547<br><span class="mono">US · Oct 2026</span></td><td>Use the PQC standards now: ML-KEM (FIPS 203), ML-DSA (FIPS 204), SLH-DSA (FIPS 205).</td><td>After 2030, quantum-vulnerable public-key algorithms are <b>deprecated</b> at every approved strength.</td><td>After 2035 they are <b>disallowed</b>.</td></tr>
+      <tr><td>EU Coordinated Roadmap<br><span class="mono">EU · June 2025</span></td><td>End of 2026: national plans, crypto asset management, risk analysis, first pilots.</td><td>End of 2030: high-risk use cases fully migrated; quantum-safe updates by default.</td><td>End of 2035: medium-risk done, low-risk as far as feasible.</td></tr>
+      <tr><td>UK NCSC<br><span class="mono">UK · March 2025</span></td><td>2028: discovery complete, migration plan in place.</td><td>2031: highest-priority migrations done.</td><td>2035: migration complete for all systems.</td></tr>
+      <tr><td>PQC Migration Handbook<br><span class="mono">NL · Dec 2024</span></td><td colspan="3">AIVD, CWI and TNO's three-step method: <b>inventory, plan, execute</b>. It does not set its own dates; it points to the international timelines.</td></tr>
+    </tbody>
+  </table></div>
+  <p>US federal agencies have even tighter dates: high-value assets must use post-quantum key establishment by 31 December 2030 and post-quantum signatures by 31 December 2031. That matters to you if you sell to the US government, or if your suppliers do.</p>
+
+  <h2>Deprecated versus disallowed</h2>
+  <p>These two words do most of the work in NIST IR 8547, and they are often confused.</p>
+  <ul>
+    <li><b>Deprecated</b> means you may still use the algorithm, but there is a known security risk. The data owner has to assess that risk and decide, on the record, to continue.</li>
+    <li><b>Disallowed</b> means the algorithm may no longer be used for that purpose under NIST standards.</li>
+  </ul>
+  <p>Deprecation sounds harmless, but in practice it is the moment things change. Auditors start asking for a documented risk acceptance per system. Procurement teams add "PQC roadmap" to their questionnaires. FIPS-validated products and the vendors you depend on plan their releases around it. In the EU, the roadmap ties crypto-agility and quantum-safe updates to the Cyber Resilience Act.</p>
+  <div class="callout"><b>What changed in the final report.</b> The 2024 draft deprecated only 112-bit parameters such as RSA-2048 and P-224 in 2030, and left RSA-3072, P-256 and Ed25519 alone until 2035. The final version deprecates all of them after 2030. If your plan was built on the draft, revisit it.</div>
+
+  <h2>It has already happened, just not with a quantum computer</h2>
+  <p>No one has broken RSA with a quantum computer yet. But almost every failure a post-quantum migration is meant to prevent has already happened with classical attacks: an algorithm that stayed in use after it was broken, keys nobody could find or replace, trust that could not be swapped quickly. These five incidents are the best arguments for cryptographic posture management.</p>
+
+  <div class="cases">
+    <div class="case">
+      <p class="mono kicker">2012 · Flame</p>
+      <h3>A broken algorithm that was never switched off</h3>
+      <p>The Flame espionage malware spread as a fake Windows Update, signed with a rogue Microsoft certificate. Its authors created that certificate with a new chosen-prefix collision attack on MD5, an algorithm whose weakness had been public for years but was still accepted in part of a Microsoft licensing PKI.</p>
+      <p class="lesson"><b>Lesson:</b> deprecated is not gone. You need to know where every weak algorithm still lives, and a date to remove it.</p>
+    </div>
+    <div class="case">
+      <p class="mono kicker">2011 · DigiNotar (NL)</p>
+      <h3>When the trust anchor itself falls</h3>
+      <p>Attackers broke into the Dutch certificate authority DigiNotar and issued more than 500 fraudulent certificates. A fake Google certificate was used against about 300,000 users in Iran, browsers distrusted DigiNotar entirely, and the Dutch government had to replace the certificates behind its own e-government services.</p>
+      <p class="lesson"><b>Lesson:</b> know which CAs, certificates and keys your services depend on, and be able to swap them fast. That same agility is what a PQC migration needs.</p>
+    </div>
+    <div class="case">
+      <p class="mono kicker">2017 · ROCA</p>
+      <h3>One flawed library, 760,000 ID cards</h3>
+      <p>A flaw in the RSA key generation of an Infineon library let attackers recover private keys from public keys. It sat in smart cards, TPMs and security tokens worldwide. Estonia blocked the certificates of about 760,000 national ID cards and had to reissue them.</p>
+      <p class="lesson"><b>Lesson:</b> your inventory must include where keys are <i>generated</i> (hardware, firmware, vendors), not just where they are used. Replacing keys at national scale takes months.</p>
+    </div>
+    <div class="case">
+      <p class="mono kicker">2017 · Equifax</p>
+      <h3>An expired certificate blinded the defenders</h3>
+      <p>Attackers stole data on 148 million people. A US House report found that the device monitoring the affected network traffic had been inactive for 19 months because of an expired certificate, and that Equifax had let at least 324 certificates expire. Suspicious traffic was spotted as soon as the certificate was renewed.</p>
+      <p class="lesson"><b>Lesson:</b> certificate and key lifecycle is the first layer of posture management. If you can't keep today's certificates current, a migration to new algorithms will stall too.</p>
+    </div>
+    <div class="case">
+      <p class="mono kicker">2023 · Storm-0558</p>
+      <h3>A signing key that outlived its retirement date</h3>
+      <p>A state-backed actor used a stolen 2016 consumer signing key to forge authentication tokens and access Exchange Online mailboxes, including those of US government officials. The US Cyber Safety Review Board noted that the key had been due to be retired in March 2021, but its removal was delayed.</p>
+      <p class="lesson"><b>Lesson:</b> key rotation and retirement plans slip quietly. Posture management has to make every overdue key visible to someone who owns it.</p>
+    </div>
+  </div>
+
+  <h2>Work out your own deadline</h2>
+  <p>Public deadlines tell you when the rules change. Your <i>real</i> deadline depends on your data and your organisation. Michele Mosca's well-known rule of thumb puts it in one line:</p>
+  <div class="formula"><b>x</b> + <b>y</b> &gt; <b>z</b> → you have a problem</div>
+  <ul>
+    <li><b>x</b>: how many years your data must stay confidential (its shelf life)</li>
+    <li><b>y</b>: how many years your migration will take</li>
+    <li><b>z</b>: how many years until a CRQC exists</li>
+  </ul>
+  <p>You can't control <b>z</b>, and nobody can tell you its value. But you can estimate <b>x</b> and <b>y</b>. Say a bank's customer data must stay confidential for 10 years, and the bank estimates its migration at 5 years. Then it needs <b>z</b> to be more than 15 years away to be safe from harvesting today. Few experts would bet on that.</p>
+  <h3>Why migration time is the number people underestimate</h3>
+  <ul>
+    <li><b>You first need to find the crypto.</b> It sits in your code, libraries, certificates, protocols, HSMs, cloud services and vendor products. Most organisations have no complete inventory.</li>
+    <li><b>You depend on others.</b> Libraries, appliances and SaaS providers have their own release cycles. Some will be late.</li>
+    <li><b>Long-lived systems move slowly.</b> OT, embedded devices, PKI hierarchies and archives often have lifecycles of 10 years or more.</li>
+    <li><b>Larger keys and signatures break assumptions.</b> Packet sizes, handshake timing, storage fields and middleboxes all need testing.</li>
+  </ul>
+
+  <h2>What "starting now" looks like</h2>
+  <p>Starting doesn't mean replacing algorithms tomorrow. It means building the visibility and the plan that make 2030 achievable. This is what the rest of this playbook covers:</p>
+  <ol>
+    <li><b>Discover:</b> build a cryptographic inventory, starting with your own code and dependencies.</li>
+    <li><b>Assess:</b> rank systems by data shelf life, exposure and business impact.</li>
+    <li><b>Plan:</b> owners, budget, supplier questions and milestones that land before 2030.</li>
+    <li><b>Migrate:</b> hybrid key exchange with ML-KEM first, then signatures, built in a crypto-agile way.</li>
+    <li><b>Govern:</b> keep the inventory current and stop new weak crypto from entering at all.</li>
+  </ol>
+
+  <h2>The one slide for your board</h2>
+  <div class="slide">
+    <p class="mono kicker">Post-quantum readiness</p>
+    <h3>Today's encryption has an expiry date, and regulators have set it.</h3>
+    <ol>
+      <li><b>The risk is already here:</b> data stolen today can be decrypted once quantum computers mature.</li>
+      <li><b>The rules change in 2030:</b> NIST deprecates today's public-key algorithms, and the EU expects high-risk systems to be migrated.</li>
+      <li><b>It takes years:</b> we don't yet know where all our cryptography is.</li>
+      <li><b>Our ask:</b> fund an inventory and a migration roadmap in the coming year.</li>
+    </ol>
+  </div>
+
+  <h2>Do this week</h2>
+  <div class="week">
+    <div><span>01</span><p style="margin:0">Name your three data stores with the longest confidentiality requirement, and write down their shelf life in years.</p></div>
+    <div><span>02</span><p style="margin:0">Ask your three most critical suppliers for their post-quantum roadmap, with dates.</p></div>
+    <div><span>03</span><p style="margin:0">Pick one important repository and find every use of RSA, ECDSA or ECDH in it. The next article shows how.</p></div>
+  </div>
+
+  <h2>Sources</h2>
+  <ul class="refs">
+    <li>NIST, <a href="https://csrc.nist.gov/pubs/ir/8547/final">IR 8547: Transition to Post-Quantum Cryptography Standards</a> (final, October 2026)</li>
+    <li>NIST, <a href="https://csrc.nist.gov/pqc-standardization">Post-Quantum Cryptography Standardization</a>: FIPS 203, 204, 205; HQC; FN-DSA</li>
+    <li>NIS Cooperation Group, <a href="https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography">A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography</a> (June 2025)</li>
+    <li>UK NCSC, <a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines">Timelines for migration to post-quantum cryptography</a> (March 2025)</li>
+    <li>AIVD, CWI and TNO, <a href="https://ir.cwi.nl/pub/34604">The PQC Migration Handbook</a>, 2nd edition (December 2024)</li>
+    <li>Microsoft MSRC, <a href="https://www.microsoft.com/en-us/msrc/blog/2012/06/flame-malware-collision-attack-explained/">Flame malware collision attack explained</a> (2012); M. Stevens, CWI, counter-cryptanalysis of Flame</li>
+    <li>Fox-IT for the Dutch government, <a href="https://zoek.officielebekendmakingen.nl/blg-191225.pdf">DigiNotar investigation report</a> (2012)</li>
+    <li>CERT-EU, <a href="https://www.cert.europa.eu/publications/security-advisories/2017-023/">Security Advisory 2017-023: ROCA</a> (2017)</li>
+    <li>US House Committee on Oversight, <a href="https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf">The Equifax Data Breach</a> (December 2018)</li>
+    <li>Cyber Safety Review Board, <a href="https://www.cisa.gov/sites/default/files/2024-04/CSRB_Review_of_the_Summer_2023_MEO_Intrusion_Final_508c.pdf">Review of the Summer 2023 Microsoft Exchange Online Intrusion</a> (2024)</li>
+  </ul>
+</article>
+
+<footer><div class="in"><span>© 2026 The Post-Quantum Playbook</span><span>Views are the authors' own. <a href="../">Home</a></span></div></footer>
+</body>
+</html>
