@@ -1,0 +1,95 @@
+{
+ "updated": "2026-12-22T13:43+00:00",
+ "keep_days": 180,
+ "sources": [
+  "BleepingComputer",
+  "The Record",
+  "SecurityWeek",
+  "The Hacker News",
+  "Security.nl"
+ ],
+ "failed_sources": [],
+ "items": [
+  {
+   "id": "h-flame",
+   "date": "2012-05-28",
+   "country": "364",
+   "type": "Broken crypto",
+   "history": true,
+   "title": "Flame malware signs fake Windows Updates using an MD5 collision",
+   "url": "https://www.microsoft.com/en-us/msrc/blog/2012/06/flame-malware-collision-attack-explained/"
+  },
+  {
+   "id": "h-diginotar",
+   "date": "2011-08-29",
+   "country": "528",
+   "type": "Certificates & PKI",
+   "history": true,
+   "title": "Dutch CA DigiNotar breached; fake Google certificate used against users in Iran",
+   "url": "https://zoek.officielebekendmakingen.nl/blg-191225.pdf"
+  },
+  {
+   "id": "h-roca",
+   "date": "2017-11-03",
+   "country": "233",
+   "type": "Broken crypto",
+   "history": true,
+   "title": "ROCA flaw in Infineon RSA keys: Estonia blocks 760,000 ID card certificates",
+   "url": "https://www.cert.europa.eu/publications/security-advisories/2017-023/"
+  },
+  {
+   "id": "h-equifax",
+   "date": "2017-09-07",
+   "country": "840",
+   "type": "Certificates & PKI",
+   "history": true,
+   "title": "Equifax breach went unseen while an expired certificate disabled traffic monitoring",
+   "url": "https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf"
+  },
+  {
+   "id": "h-storm0558",
+   "date": "2023-07-11",
+   "country": "840",
+   "type": "Keys & secrets",
+   "history": true,
+   "title": "Storm-0558 forges tokens with a stolen signing key that was overdue for retirement",
+   "url": "https://www.cisa.gov/sites/default/files/2024-04/CSRB_Review_of_the_Summer_2023_MEO_Intrusion_Final_508c.pdf"
+  },
+  {
+   "id": "a9305b21338c",
+   "date": "2026-12-21T16:59+00:00",
+   "title": "AI Pushes Meta and Microsoft to Accelerate Post-Quantum Migration",
+   "url": "https://www.securityweek.com/ai-pushes-meta-and-microsoft-to-accelerate-post-quantum-migration/",
+   "source": "SecurityWeek",
+   "type": "Quantum & PQC",
+   "country": null
+  },
+  {
+   "id": "448dec40e642",
+   "date": "2026-12-21T12:21+00:00",
+   "title": "Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests",
+   "url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html",
+   "source": "The Hacker News",
+   "type": "Keys & secrets",
+   "country": null
+  },
+  {
+   "id": "5d21b2cf1a70",
+   "date": "2026-12-21T11:30+00:00",
+   "title": "Your Post-Quantum Migration Needs Five Deadlines",
+   "url": "https://thehackernews.com/2026/12/your-post-quantum-migration-needs-five.html",
+   "source": "The Hacker News",
+   "type": "Quantum & PQC",
+   "country": null
+  },
+  {
+   "id": "3ae866dfddc0",
+   "date": "2026-12-18T12:02+00:00",
+   "title": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
+   "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
+   "source": "The Hacker News",
+   "type": "Keys & secrets",
+   "country": null
+  }
+ ]
+}
