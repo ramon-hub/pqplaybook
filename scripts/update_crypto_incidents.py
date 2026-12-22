@@ -116,9 +116,9 @@ HISTORY = [
     {"id": "h-equifax", "date": "2017-09-07", "country": "840", "type": "Certificates & PKI", "history": True,
      "title": "Equifax breach went unseen while an expired certificate disabled traffic monitoring",
      "url": "https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf"},
-    {"id": "h-storm0558", "date": "2023-07-11", "country": "840", "type": "Keys & secrets", "history": True,
-     "title": "Storm-0558 forges tokens with a stolen signing key that was overdue for retirement",
-     "url": "https://www.cisa.gov/sites/default/files/2024-04/CSRB_Review_of_the_Summer_2023_MEO_Intrusion_Final_508c.pdf"},
+    {"id": "h-nvidia", "date": "2022-03-05", "country": "840", "type": "Keys & secrets", "history": True,
+     "title": "Nvidia's leaked code-signing keys used to sign malware, years after the certificates expired",
+     "url": "https://www.bleepingcomputer.com/news/security/malware-now-using-nvidias-stolen-code-signing-certificates/"},
 ]
 
 
