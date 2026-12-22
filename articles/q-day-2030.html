@@ -158,10 +158,10 @@ footer .in{max-width:720px;margin:0 auto;padding:32px 24px 48px;display:flex;fle
       <p class="lesson"><b>Lesson:</b> certificate and key lifecycle is the first layer of posture management. If you can't keep today's certificates current, a migration to new algorithms will stall too.</p>
     </div>
     <div class="case">
-      <p class="mono kicker">2023 · Storm-0558</p>
-      <h3>A signing key that outlived its retirement date</h3>
-      <p>A state-backed actor used a stolen 2016 consumer signing key to forge authentication tokens and access Exchange Online mailboxes, including those of US government officials. The US Cyber Safety Review Board noted that the key had been due to be retired in March 2021, but its removal was delayed.</p>
-      <p class="lesson"><b>Lesson:</b> key rotation and retirement plans slip quietly. Posture management has to make every overdue key visible to someone who owns it.</p>
+      <p class="mono kicker">2022 · Nvidia</p>
+      <h3>Stolen signing keys that kept working after they expired</h3>
+      <p>In early 2022 the Lapsus$ group stole data from Nvidia and leaked two code-signing certificates with their private keys. Within days, malware such as Cobalt Strike beacons and Mimikatz appeared signed as Nvidia software. Both certificates had expired years earlier, but older driver-signing rules in Windows still accepted one of them, because it was issued before July 2015.</p>
+      <p class="lesson"><b>Lesson:</b> a key is only retired when nothing trusts it anymore. Posture management has to track where each key is trusted, not just when its certificate expires.</p>
     </div>
   </div>
 
@@ -240,7 +240,7 @@ footer .in{max-width:720px;margin:0 auto;padding:32px 24px 48px;display:flex;fle
     <li>Fox-IT for the Dutch government, <a href="https://zoek.officielebekendmakingen.nl/blg-191225.pdf">DigiNotar investigation report</a> (2012)</li>
     <li>CERT-EU, <a href="https://www.cert.europa.eu/publications/security-advisories/2017-023/">Security Advisory 2017-023: ROCA</a> (2017)</li>
     <li>US House Committee on Oversight, <a href="https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf">The Equifax Data Breach</a> (December 2018)</li>
-    <li>Cyber Safety Review Board, <a href="https://www.cisa.gov/sites/default/files/2024-04/CSRB_Review_of_the_Summer_2023_MEO_Intrusion_Final_508c.pdf">Review of the Summer 2023 Microsoft Exchange Online Intrusion</a> (2024)</li>
+    <li>BleepingComputer, <a href="https://www.bleepingcomputer.com/news/security/malware-now-using-nvidias-stolen-code-signing-certificates/">Malware now using NVIDIA's stolen code signing certificates</a> (March 2022)</li>
   </ul>
 </article>
 
