@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Post-Quantum Playbook</title>
+<meta name="description" content="Practical, vendor-neutral plays to find, prioritise and replace quantum-vulnerable cryptography. Blog, best practices and a meetup for security leaders, architects and developers.">
+<meta property="og:title" content="The Post-Quantum Playbook">
+<meta property="og:description" content="Practical plays for post-quantum readiness and cryptographic posture management.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0f1d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1d'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='%237cf2c8'%3EPQ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0f1d; --bg2:#0f1629; --card:#121a31; --line:#223055; --text:#e8ecf6; --muted:#9aa6c4;
+  --mint:#7cf2c8; --mint-ink:#062a1f; --blue:#8aa0ff; --amber:#ffc76b; --radius:18px;
+  --max:1120px;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f7f8fc; --bg2:#eef1f9; --card:#ffffff; --line:#dbe1ef; --text:#0d1430; --muted:#55607d;
+         --mint:#0f8f6a; --mint-ink:#ffffff; --blue:#3d55d6; --amber:#9a5b00; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.12;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+h3{font-size:1.2rem}
+p{margin:0}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.05rem}
+.mark{width:32px;height:32px;border-radius:9px;background:var(--mint);color:var(--mint-ink);display:grid;place-items:center;font-size:.8rem;font-weight:700;letter-spacing:.02em}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+nav ul a:hover{color:var(--text)}
+@media (max-width:720px){nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:88px 0 72px}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:26px 26px;mask-image:radial-gradient(ellipse 70% 80% at 75% 40%,#000 25%,transparent 75%);opacity:.9}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr .95fr;gap:56px;align-items:center}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.kicker{color:var(--mint);margin-bottom:18px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem)}
+.hero h1 em{font-style:normal;color:var(--mint)}
+.lede{color:var(--muted);font-size:1.15rem;margin:22px 0 32px;max-width:36ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--mint);color:var(--mint-ink);border-color:var(--mint)}
+
+/* timeline card */
+.clock{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.clock .mono{color:var(--muted);margin-bottom:14px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:62px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}
+.yr{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.25rem;color:var(--mint)}
+.tl p{font-size:.93rem;color:var(--muted)}
+.tl b{color:var(--text);font-weight:600}
+.clock small{display:block;color:var(--muted);font-size:.75rem;margin-top:10px}
+
+/* sections */
+section{padding:84px 0;border-top:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:40px}
+.head p{color:var(--muted);max-width:52ch}
+.eyebrow{color:var(--blue);margin-bottom:12px}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:900px){.why{grid-template-columns:1fr}}
+.why div{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.why h3{margin-bottom:8px}
+.why p{color:var(--muted);font-size:.95rem}
+
+/* plays */
+.plays{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:play}
+@media (max-width:1000px){.plays{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.plays{grid-template-columns:1fr}}
+.play{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px 24px}
+.play::before{counter-increment:play;content:"0" counter(play);font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--mint);display:block;margin-bottom:26px}
+.play h3{margin-bottom:8px}
+.play p{color:var(--muted);font-size:.92rem}
+.play .tag{margin-top:16px;display:inline-block;color:var(--amber);font-size:.72rem}
+
+/* articles */
+.articles{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media (max-width:860px){.articles{grid-template-columns:1fr}}
+.art{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:12px}
+.art.lead{grid-column:1/-1;background:linear-gradient(135deg,color-mix(in srgb,var(--mint) 14%,var(--card)),var(--card) 60%)}
+.meta{display:flex;gap:14px;color:var(--muted)}
+.meta .soon{color:var(--amber)}
+.art h3{font-size:1.35rem}
+.art.lead h3{font-size:clamp(1.5rem,2.6vw,2rem);max-width:28ch}
+.art p{color:var(--muted)}
+.art ul{margin:4px 0 0;padding-left:18px;color:var(--text);font-size:.95rem}
+.art li{margin:4px 0}
+
+/* meetup */
+.meetup{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
+@media (max-width:900px){.meetup{grid-template-columns:1fr}}
+.agenda{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:8px 24px}
+.agenda div{display:grid;grid-template-columns:70px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.agenda div:first-child{border-top:0}
+.agenda .t{font-family:"JetBrains Mono",monospace;color:var(--mint);font-size:.85rem;padding-top:2px}
+.agenda b{display:block}
+.agenda span{color:var(--muted);font-size:.92rem}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 28px}
+.facts div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.facts .mono{color:var(--muted);font-size:.7rem}
+.facts p{font-weight:600;margin-top:4px}
+
+/* sources */
+.sources{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.src{display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.src:hover{border-color:var(--mint)}
+.src .mono{color:var(--blue);font-size:.7rem}
+.src b{display:block;margin:6px 0 4px;font-family:"Space Grotesk",sans-serif}
+.src span{color:var(--muted);font-size:.88rem}
+
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark">PQ</span>The Post-Quantum Playbook</a>
+    <ul>
+      <li><a href="#playbook">Playbook</a></li>
+      <li><a href="#articles">Articles</a></li>
+      <li><a href="#meetup">Meetup</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="mono kicker">Post-quantum readiness · cryptographic posture</p>
+      <h1>Get ready for Q-Day, <em>one play at a time.</em></h1>
+      <p class="lede">Practical, vendor-neutral plays to find, prioritise and replace quantum-vulnerable cryptography, written for security leaders, architects and developers.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#playbook">Read the playbook →</a>
+        <a class="btn" href="#meetup">Join the meetup</a>
+      </div>
+    </div>
+    <aside class="clock" aria-label="Key post-quantum deadlines">
+      <p class="mono">The clock is already running</p>
+      <ol class="tl">
+        <li><span class="yr">2026</span><p><b>EU:</b> Member States start the transition and set national plans.</p></li>
+        <li><span class="yr">2028</span><p><b>UK NCSC:</b> discovery done, migration plan in place.</p></li>
+        <li><span class="yr">2030</span><p><b>NIST:</b> RSA, ECDSA, EdDSA and (EC)DH deprecated. <b>EU:</b> high-risk systems migrated.</p></li>
+        <li><span class="yr">2031</span><p><b>UK NCSC:</b> highest-priority migrations complete.</p></li>
+        <li><span class="yr">2035</span><p><b>NIST:</b> quantum-vulnerable algorithms disallowed. <b>EU &amp; UK:</b> migration complete.</p></li>
+      </ol>
+      <small>Sources: NIST IR 8547 (Oct 2026), EU Coordinated Implementation Roadmap (June 2025), NCSC timelines (March 2025).</small>
+    </aside>
+  </div>
+</header>
+
+<section id="why">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono eyebrow">Why now</p><h2>The standards are here. The deadlines are set.</h2></div>
+      <p>Migrating cryptography takes years, not sprints. The organisations that start with an honest inventory today are the ones that will hit 2030 without a fire drill.</p>
+    </div>
+    <div class="why">
+      <div><h3>Harvest now, decrypt later</h3><p>Traffic and data captured today can be decrypted once a cryptographically relevant quantum computer exists. Anything with a long shelf life is already at risk.</p></div>
+      <div><h3>The algorithms are ready</h3><p>ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) were published in August 2024. HQC was selected as a backup KEM, and FN-DSA is on its way.</p></div>
+      <div><h3>Crypto hides everywhere</h3><p>In code, dependencies, certificates, protocols, HSMs and vendor products. You can't migrate what you can't see, which is why posture management comes first.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="playbook">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono eyebrow">The playbook</p><h2>Five plays from blind spot to quantum-safe.</h2></div>
+      <p>Each play gets its own articles, checklists and examples. They follow the inventory → plan → migrate rhythm of the major national guides, with continuous posture management on top.</p>
+    </div>
+    <div class="plays">
+      <article class="play"><h3>Discover</h3><p>Build a cryptographic inventory (CBOM) across code, dependencies, certificates, keys and protocols.</p><span class="mono tag">CPM foundation</span></article>
+      <article class="play"><h3>Assess</h3><p>Rank by data shelf life, exposure and business impact. Find what must move first.</p><span class="mono tag">Risk</span></article>
+      <article class="play"><h3>Plan</h3><p>Turn findings into a roadmap: owners, budget, supplier questions and milestones aligned to 2030.</p><span class="mono tag">Roadmap</span></article>
+      <article class="play"><h3>Migrate</h3><p>Hybrid TLS with ML-KEM, PQ signatures, and crypto-agile code that swaps algorithms without rewrites.</p><span class="mono tag">Engineering</span></article>
+      <article class="play"><h3>Govern</h3><p>Keep posture continuous: policy as code, checks in every pull request and KPIs leadership understands.</p><span class="mono tag">CPM in practice</span></article>
+    </div>
+  </div>
+</section>
+
+<section id="articles">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono eyebrow">First articles</p><h2>What we're publishing first.</h2></div>
+      <p>Short, practical and sourced. Each article ends with something you can do this week.</p>
+    </div>
+    <div class="articles">
+      <article class="art lead">
+        <div class="meta mono"><span>Play 0 · Context</span><span class="soon">Coming soon</span></div>
+        <h3>Q-Day, harvest-now-decrypt-later, and why 2030 is your real deadline</h3>
+        <p>The NIST, EU, UK and Dutch timelines side by side, and what they mean for an organisation outside government.</p>
+        <ul><li>How deprecated differs from disallowed, and why it matters for audits</li><li>Estimating your own window from data shelf life and migration time</li><li>A one-slide summary for your board</li></ul>
+      </article>
+      <article class="art">
+        <div class="meta mono"><span>Play 1 · Discover</span><span class="soon">Coming soon</span></div>
+        <h3>Your first cryptographic inventory, straight from your code</h3>
+        <p>Find RSA, ECC and weak primitives in repositories and dependencies, and record them as a CycloneDX CBOM.</p>
+        <ul><li>What to scan: source, packages, configs, certificates</li><li>Turning findings into an inventory people can act on</li><li>Common blind spots: vendored libraries and embedded keys</li></ul>
+      </article>
+      <article class="art">
+        <div class="meta mono"><span>Play 2 · Assess</span><span class="soon">Coming soon</span></div>
+        <h3>Cryptographic posture management: from spreadsheet to living dashboard</h3>
+        <p>Why a one-off inventory goes stale in a month, and how to keep it current with metrics that drive decisions.</p>
+        <ul><li>The five KPIs worth tracking</li><li>Scoring risk per system and per data class</li><li>Reporting progress to leadership</li></ul>
+      </article>
+      <article class="art">
+        <div class="meta mono"><span>Play 4 · Migrate</span><span class="soon">Coming soon</span></div>
+        <h3>Hybrid key exchange with ML-KEM: what works in production today</h3>
+        <p>Where hybrid TLS is already on by default, what to test first, and the pitfalls with middleboxes and larger handshakes.</p>
+        <ul><li>Client and server support to check</li><li>A safe rollout pattern for internal services</li><li>Measuring performance and compatibility</li></ul>
+      </article>
+      <article class="art">
+        <div class="meta mono"><span>Play 5 · Govern</span><span class="soon">Coming soon</span></div>
+        <h3>Crypto-agility in the SDLC: stop new weak crypto at the pull request</h3>
+        <p>Use code scanning and policy as code so that every new line of code moves you forward instead of adding debt.</p>
+        <ul><li>Writing and tuning detection rules</li><li>Approved-algorithm policies developers can follow</li><li>Wiring it into CI without slowing teams down</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="meetup">
+  <div class="wrap meetup">
+    <div>
+      <p class="mono eyebrow">Meetup</p>
+      <h2>The Post-Quantum Playbook Meetup</h2>
+      <p style="color:var(--muted);margin-top:16px">An open, vendor-neutral community for people doing the actual work: CISOs, security architects, PKI and IAM teams, and developers. We share what works, what breaks and what we'd do differently, with no sales pitches.</p>
+      <div class="facts">
+        <div><span class="mono">Where</span><p>The Netherlands, plus a live stream</p></div>
+        <div><span class="mono">How often</span><p>Every 6 to 8 weeks</p></div>
+        <div><span class="mono">Format</span><p>2 talks, Q&amp;A, drinks</p></div>
+        <div><span class="mono">Cost</span><p>Free</p></div>
+      </div>
+      <div class="ctas">
+        <a class="btn primary" href="https://github.com/ramon-hub/pqplaybook/issues/new?title=Meetup%20interest&amp;body=Name%3A%0ACompany%20(optional)%3A%0ARole%3A%0AWhat%20I%27d%20like%20to%20learn%3A">Register interest →</a>
+        <a class="btn" href="https://github.com/ramon-hub/pqplaybook/issues/new?title=Talk%20proposal&amp;body=Title%3A%0AShort%20abstract%3A%0AWhich%20play%20(Discover%2C%20Assess%2C%20Plan%2C%20Migrate%2C%20Govern)%3A">Propose a talk</a>
+      </div>
+    </div>
+    <div class="agenda" aria-label="Edition 1 agenda">
+      <div><span class="t">Ed. 01</span><span><b>Your first cryptographic inventory</b>The first edition, built around Play 1.</span></div>
+      <div><span class="t">18:00</span><span><b>Walk-in &amp; food</b>Meet the people working on the same problem.</span></div>
+      <div><span class="t">18:45</span><span><b>Field story</b>An organisation shares its first inventory: scope, surprises and results.</span></div>
+      <div><span class="t">19:30</span><span><b>Hands-on</b>Scan a sample repository live and build a CBOM together.</span></div>
+      <div><span class="t">20:15</span><span><b>Crypto clinic</b>Bring your question; the room and the speakers answer.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="mono eyebrow">Sources</p><h2>Start with the primary documents.</h2></div>
+      <p>Everything on this site links back to official sources. These five are the backbone.</p>
+    </div>
+    <div class="sources">
+      <a class="src" href="https://csrc.nist.gov/pqc-standardization"><span class="mono">NIST</span><b>PQC standards</b><span>FIPS 203, 204 and 205, plus HQC and FN-DSA status.</span></a>
+      <a class="src" href="https://csrc.nist.gov/pubs/ir/8547/final"><span class="mono">NIST IR 8547</span><b>Transition to PQC standards</b><span>Deprecation after 2030, disallowance after 2035.</span></a>
+      <a class="src" href="https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography"><span class="mono">European Union</span><b>Coordinated Implementation Roadmap</b><span>Milestones for 2026, 2030 and 2035.</span></a>
+      <a class="src" href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"><span class="mono">UK NCSC</span><b>Timelines for migration to PQC</b><span>Targets for 2028, 2031 and 2035.</span></a>
+      <a class="src" href="https://ir.cwi.nl/pub/34604"><span class="mono">AIVD · CWI · TNO</span><b>The PQC Migration Handbook</b><span>Dutch guidance, second edition (December 2024).</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 The Post-Quantum Playbook · An independent, vendor-neutral community project.</span>
+    <span>Views are the authors' own. <a href="https://github.com/ramon-hub/pqplaybook">Source on GitHub</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
