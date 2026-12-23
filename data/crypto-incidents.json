@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T06:15+00:00",
+ "updated": "2026-12-23T15:51+00:00",
  "keep_days": 180,
  "sources": [
   "BleepingComputer",
@@ -54,6 +54,15 @@
    "history": true,
    "title": "Nvidia's leaked code-signing keys used to sign malware, years after the certificates expired",
    "url": "https://www.bleepingcomputer.com/news/security/malware-now-using-nvidias-stolen-code-signing-certificates/"
+  },
+  {
+   "id": "e5428efaa32f",
+   "date": "2026-12-23T08:21+00:00",
+   "title": "WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats",
+   "url": "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html",
+   "source": "The Hacker News",
+   "type": "Quantum & PQC",
+   "country": null
   },
   {
    "id": "a9305b21338c",
