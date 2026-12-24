@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T06:21+00:00",
+ "updated": "2026-12-24T15:46+00:00",
  "keep_days": 180,
  "sources": [
   "BleepingComputer",
@@ -54,6 +54,15 @@
    "history": true,
    "title": "Nvidia's leaked code-signing keys used to sign malware, years after the certificates expired",
    "url": "https://www.bleepingcomputer.com/news/security/malware-now-using-nvidias-stolen-code-signing-certificates/"
+  },
+  {
+   "id": "72da1793a4ff",
+   "date": "2026-12-24T08:42+00:00",
+   "title": "'Website certificaatautoriteit DigiCert bevatte creditcardsteler'",
+   "url": "https://www.security.nl/posting/967331/%27Website+certificaatautoriteit+DigiCert+bevatte+creditcardsteler%27?channel=rss",
+   "source": "Security.nl",
+   "type": "Certificates & PKI",
+   "country": null
   },
   {
    "id": "e5428efaa32f",
