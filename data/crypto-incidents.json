@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T21:21+00:00",
+ "updated": "2026-12-25T06:24+00:00",
  "keep_days": 180,
  "sources": [
   "BleepingComputer",
@@ -54,6 +54,15 @@
    "history": true,
    "title": "Nvidia's leaked code-signing keys used to sign malware, years after the certificates expired",
    "url": "https://www.bleepingcomputer.com/news/security/malware-now-using-nvidias-stolen-code-signing-certificates/"
+  },
+  {
+   "id": "352d4106f9cb",
+   "date": "2026-12-25T06:09+00:00",
+   "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+   "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+   "source": "The Hacker News",
+   "type": "Keys & secrets",
+   "country": null
   },
   {
    "id": "72da1793a4ff",
