@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T06:55+00:00",
+ "updated": "2026-12-28T19:13+00:00",
  "keep_days": 180,
  "sources": [
   "BleepingComputer",
@@ -54,6 +54,24 @@
    "history": true,
    "title": "Nvidia's leaked code-signing keys used to sign malware, years after the certificates expired",
    "url": "https://www.bleepingcomputer.com/news/security/malware-now-using-nvidias-stolen-code-signing-certificates/"
+  },
+  {
+   "id": "9a1e48027e23",
+   "date": "2026-12-28T16:27+00:00",
+   "title": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget",
+   "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+   "source": "The Hacker News",
+   "type": "Keys & secrets",
+   "country": null
+  },
+  {
+   "id": "9b7b9b9f1b1d",
+   "date": "2026-12-28T16:09+00:00",
+   "title": "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation",
+   "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
+   "source": "The Hacker News",
+   "type": "Keys & secrets",
+   "country": null
   },
   {
    "id": "352d4106f9cb",
