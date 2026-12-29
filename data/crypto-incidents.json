@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T03:02+00:00",
+ "updated": "2026-12-29T12:46+00:00",
  "keep_days": 180,
  "sources": [
   "BleepingComputer",
@@ -54,6 +54,24 @@
    "history": true,
    "title": "Nvidia's leaked code-signing keys used to sign malware, years after the certificates expired",
    "url": "https://www.bleepingcomputer.com/news/security/malware-now-using-nvidias-stolen-code-signing-certificates/"
+  },
+  {
+   "id": "524da6f3b0aa",
+   "date": "2026-12-29T08:14+00:00",
+   "title": "Citrix discloses breach, urges customers to rotate credentials",
+   "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+   "source": "BleepingComputer",
+   "type": "Keys & secrets",
+   "country": null
+  },
+  {
+   "id": "c9f91b395dcc",
+   "date": "2026-12-29T04:07+00:00",
+   "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
+   "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+   "source": "The Hacker News",
+   "type": "Keys & secrets",
+   "country": null
   },
   {
    "id": "9a1e48027e23",
