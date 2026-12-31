@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T06:47+00:00",
+ "updated": "2026-12-31T16:30+00:00",
  "keep_days": 180,
  "sources": [
   "BleepingComputer",
@@ -54,6 +54,15 @@
    "history": true,
    "title": "Nvidia's leaked code-signing keys used to sign malware, years after the certificates expired",
    "url": "https://www.bleepingcomputer.com/news/security/malware-now-using-nvidias-stolen-code-signing-certificates/"
+  },
+  {
+   "id": "b0f0f1532c1e",
+   "date": "2026-12-31T08:34+00:00",
+   "title": "Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices",
+   "url": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html",
+   "source": "The Hacker News",
+   "type": "Quantum & PQC",
+   "country": null
   },
   {
    "id": "524da6f3b0aa",
