@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T01:27+00:00",
+ "updated": "2027-01-01T12:56+00:00",
  "keep_days": 180,
  "sources": [
   "BleepingComputer",
@@ -54,6 +54,15 @@
    "history": true,
    "title": "Nvidia's leaked code-signing keys used to sign malware, years after the certificates expired",
    "url": "https://www.bleepingcomputer.com/news/security/malware-now-using-nvidias-stolen-code-signing-certificates/"
+  },
+  {
+   "id": "2d88ff376e3e",
+   "date": "2027-01-01T06:54+00:00",
+   "title": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+   "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+   "source": "The Hacker News",
+   "type": "Keys & secrets",
+   "country": null
   },
   {
    "id": "b0f0f1532c1e",
